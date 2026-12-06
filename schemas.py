@@ -3,8 +3,6 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional
 from datetime import datetime
 
-
-# Базовая схема задачи
 class TaskBase(BaseModel):
     title: str = Field(
         ...,
@@ -29,13 +27,9 @@ class TaskBase(BaseModel):
         description="Срочность задачи"
     )
 
-
-# Схема для создания новой задачи
 class TaskCreate(TaskBase):
     pass
 
-
-# Схема для обновления задачи
 class TaskUpdate(BaseModel):
     title: Optional[str] = Field(
         None,
@@ -65,8 +59,6 @@ class TaskUpdate(BaseModel):
         description="Статус выполнения"
     )
 
-
-# Схема ответа
 class TaskResponse(TaskBase):
     id: int = Field(
         ...,
